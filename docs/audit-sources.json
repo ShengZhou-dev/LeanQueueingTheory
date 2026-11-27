@@ -1,0 +1,40 @@
+{
+  "audit_date": "2026-11-24",
+  "mathlib": {
+    "tag": "v4.33.1",
+    "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "scope": "Full local Mathlib source plus GitHub indexed searches; absence claims are scoped, not exhaustive ecosystem claims."
+  },
+  "mathlib_github_search_snapshot": "e62b985f6c61653ebb17cb81d85565022fb1103d",
+  "pythia": {
+    "commit": "65404339b5c6fe8004d91fdd9c0c14ceb0bf7cd3",
+    "files": [
+      "Pythia/Queueing/LittlesLaw.lean",
+      "Pythia/Queueing/ErlangB.lean"
+    ],
+    "validation": "Source inspected, not rebuilt"
+  },
+  "applied_modeling_lib": {
+    "repository": "https://github.com/nikhgarg/AppliedModelingLib",
+    "ref": "main at retrieval; per-file blob IDs recorded below",
+    "validation": "Selected interfaces inspected, dependency construction chains and full build not audited",
+    "files": {
+      "AppliedModelingLib/Queueing/Lindley.lean": "7df3c480903d2a2554f1f08c2e5c3eae28795e10",
+      "AppliedModelingLib/Queueing/MM1.lean": "a1e058d9d28bf466d4d412e8395428499ef9bb00",
+      "AppliedModelingLib/Queueing/Core.lean": "8685b097f36605cb9931143140563aff4260d1c7",
+      "lean-toolchain": "6c7e31fffe3e03be3e0d7021acd9cd848e44db26"
+    }
+  },
+  "local_verification": {
+    "command": "python3 scripts/check.py",
+    "named_theorems": 26,
+    "teaching_examples": 9,
+    "axiom_audit_declarations_including_generated": 97,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "remote_ci_run": false
+  }
+}

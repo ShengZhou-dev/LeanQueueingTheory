@@ -1,0 +1,26 @@
+name: Lean
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public files
+        run: python3 scripts/check_public_files.py
+      - name: Install Elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib cache for the imported modules
+        shell: bash
+        run: |
+          git grep -h '^import Mathlib' -- '*.lean' |
+            awk '{print $2}' | sort -u | xargs lake exe cache get
+      - name: Check proofs, examples, and axioms
+        run: python3 scripts/check.py

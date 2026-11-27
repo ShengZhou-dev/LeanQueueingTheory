@@ -1,0 +1,76 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,booktabs,pgfplots,pgfplotstable}
+\pgfplotsset{compat=1.18}
+\setlength{\parindent}{0pt}
+\pgfplotstableread[col sep=comma]{virtual-circuit.csv}\data
+\pgfplotsset{every axis/.append style={width=.94\linewidth,height=5.0cm,
+  grid=major,major grid style={gray!18},tick label style={font=\footnotesize},
+  label style={font=\small},legend style={font=\scriptsize,draw=none},
+  unbounded coords=discard,filter discard warning=false}}
+\ExplSyntaxOn
+\cs_new_eq:NN \matchseries \str_if_eq:eeTF
+\ExplSyntaxOff
+\newcommand{\readcell}[2]{\pgfplotstablegetelem{\idx}{#1}\of\data\edef#2{\pgfplotsretval}}
+\newcommand{\curve}[8]{%
+  \def\points{}%
+  \pgfplotstablegetrowsof{\data}\pgfmathtruncatemacro{\lastrow}{\pgfplotsretval-1}%
+  \pgfplotsforeachungrouped \idx in {0,...,\lastrow}{%
+    \readcell{sweep}{\sweepval}\readcell{family}{\familyval}\readcell{policy}{\policyval}%
+    \matchseries{\sweepval/\familyval/\policyval}{#1/#2/#3}{%
+      \readcell{mean_batch}{\groupval}%
+      \ifnum#4=0\relax\def\groupval{0}\fi
+      \ifnum\groupval=#4\relax
+        \readcell{#5}{\xval}\readcell{#6}{\yval}\edef\points{\points(\xval,\yval)}%
+      \fi}{}}
+  \edef\drawcurve{\noexpand\addplot+[thick,mark size=1.5pt,#8] coordinates {\points};}\drawcurve
+  \addlegendentry{#7}}
+\newcommand{\timeouts}[1]{%
+ \curve{timeout}{geometric}{PBAS}{1}{timeout_ms}{#1}{$g=1$}{black,mark=*}
+ \curve{timeout}{geometric}{PBAS}{3}{timeout_ms}{#1}{P, $g=3$}{blue!75!black,mark=triangle*}
+ \curve{timeout}{geometric}{WBAS}{3}{timeout_ms}{#1}{W, $g=3$}{blue!75!black,dashed,mark=triangle}
+ \curve{timeout}{geometric}{PBAS}{5}{timeout_ms}{#1}{P, $g=5$}{red!75!black,mark=square*}
+ \curve{timeout}{geometric}{WBAS}{5}{timeout_ms}{#1}{W, $g=5$}{red!75!black,dashed,mark=square}}
+\newcommand{\sizes}[1]{%
+ \curve{size}{fixed}{PBAS}{0}{mean_batch}{#1}{P, 定长}{blue!75!black,mark=*}
+ \curve{size}{fixed}{WBAS}{0}{mean_batch}{#1}{W, 定长}{blue!75!black,dashed,mark=o}
+ \curve{size}{geometric}{PBAS}{0}{mean_batch}{#1}{P, 几何}{red!75!black,mark=triangle*}
+ \curve{size}{geometric}{WBAS}{0}{mean_batch}{#1}{W, 几何}{red!75!black,dashed,mark=triangle}}
+\newcommand{\timeoutplot}[4]{\begin{tikzpicture}\begin{axis}[title={#1},xlabel={关断门限 $c$（ms）},ylabel={#3},xmin=0,xmax=500,legend columns=5,legend to name=#2-legend,#4]\timeouts{#2}\end{axis}\end{tikzpicture}}
+\newcommand{\sizeplot}[4]{\begin{tikzpicture}\begin{axis}[title={#1},xlabel={平均批量 $g$},ylabel={#3},xmin=1,xmax=10,xtick={1,...,10},legend columns=4,legend to name=#2-size-legend,#4]\sizes{#2}\end{axis}\end{tikzpicture}}
+\begin{document}
+\begin{center}{\LARGE 动态虚电路算例复算}\par\smallskip
+《通信网理论基础》图 7.21--7.27\end{center}
+系统采用单重休假，容量 $K$ 包括服务中的顾客。服务时长为 $1.1042\,\mathrm{ms}$，关断门限为常数 $c$；启动和休假时长服从指数分布，均值分别为 $100$ 和 $20\,\mathrm{ms}$。两相 BIPP 的负载为 $\rho=0.5$。依照正文取 $C_a^2=5$，此时活跃相位的批到达率为 $\lambda=2\rho/(g m_B)$，两相之间的切换率均为 $\lambda/8$。图 7.21 内嵌的 $C_a^2=0.5$ 会使给定切换率为负。P 表示按剩余容量部分接纳（PBAS），W 表示整批接纳（WBAS）。
+\begin{center}
+\pgfplotslegendfromname{group_loss-legend}\\
+\timeoutplot{图 7.21\quad 整批丢失概率}{group_loss}{概率}{ymode=log,ymin=1e-10,ymax=1}
+\timeoutplot{图 7.22\quad 已接纳顾客的平均等待}{mean_wait_ms}{等待时间（ms）}{ymin=0}
+\timeoutplot{图 7.23\quad 启动频度}{setups_per_second}{每秒启动次数}{ymode=log,ymin=1e-6,ymax=10}
+\end{center}
+\newpage
+\section*{关断门限和利用率}
+前四图取 $K=50$、几何批量。图 7.24 的两种分母分别取自式（7.6.167）和紧邻的文字定义；两种计算均见 CSV。令 $p_C,p_V,p_S,p_B$ 分别为关断、休假、启动和服务所占的时间比例。
+\[
+ U_{\mathrm{eq}}=\frac{p_B}{p_C+p_V+p_B},\qquad
+ U_{\mathrm{text}}=\frac{p_B}{p_C+p_V+p_S+p_B}.
+\]
+\begin{center}
+\pgfplotslegendfromname{group_loss-legend}\\
+\timeoutplot{图 7.24\quad 按印刷公式计算}{utilization_printed}{利用率}{ymin=0.3,ymax=1}
+\timeoutplot{按同页文字定义计算}{utilization_with_setup}{利用率}{ymin=0.3,ymax=1}
+\end{center}
+在 $g=1,c=0$ 时，上述两个数分别为 $0.79553$ 和 $0.39337$。图 7.23 中小于纵轴下限的点仍保存在数据文件中。图中折线连接计算点；各数值由有限矩阵算法得到。
+\section*{计算与核对}
+设 $Q$ 为包含当前人数及到达相位的批到达生成矩阵。固定时长 $t$ 的端点矩阵为 $e^{Qt}$，占用矩阵为 $\int_0^t e^{Qu}\,du$；均值为 $m$ 的指数期间则分别为 $(I-mQ)^{-1}$ 和 $m(I-mQ)^{-1}$。在服务或关断开始时嵌入，关断遇到首个可接纳批次即结束。每组参数核对嵌入转移行和、平稳残差、活跃相位占比、服务流量及启动流量。
+\newpage
+\section*{固定容量与批量之比}
+取 $c=100\,\mathrm{ms}$、$K=10g$。几何分布支撑为正整数。图 7.25、7.26 的英文参数框写为定长分布，此处依图例分别计算两种分布。
+\begin{center}
+\pgfplotslegendfromname{group_loss-size-legend}\\
+\sizeplot{图 7.25\quad 整批丢失概率}{group_loss}{概率}{ymin=0}
+\sizeplot{图 7.26\quad 启动频度}{setups_per_second}{每秒启动次数}{ymode=log}
+\sizeplot{图 7.27\quad 随机顾客丢失概率}{customer_loss}{概率}{ymin=0}
+\end{center}
+四种组合的整批丢失率均在 $g=6$ 达到网格最大值。随机顾客丢失率在定长批量下也取峰值于 $g=6$，在几何批量下取峰值于 $g=7$。数值曲线与教材并非逐点重合。例如几何批量、WBAS、$g=6$ 的整批丢失率约为 $0.07451$，原图 7.25 约为 $0.11$。相同参数下，两种策略的平均等待分别为 $34.986$ 和 $33.790\,\mathrm{ms}$（P、W）。
+\end{document}

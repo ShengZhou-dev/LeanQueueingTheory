@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-26",
+  "repository": "https://github.com/nikhgarg/AppliedModelingLib",
+  "commit": "194edcc95df74806a39b961d10dedddc6e730cce",
+  "files": [
+    {
+      "path": "AppliedModelingLib/Queueing/ManyServerUniformization.lean",
+      "blob": "77962c44dcb5ce18f131dc64c22de61214e1996d"
+    },
+    {
+      "path": "AppliedModelingLib/Queueing/ManyServerTrajectory.lean",
+      "blob": "e33fe0ff3306cdc1c00fb89fad858662ecd6a43b"
+    },
+    {
+      "path": "AppliedModelingLib/Queueing/MM1/Palm/CountCertificateBridge.lean",
+      "blob": "192cd22d7a47a217aa3ed3a9bfbd752589b8e813"
+    },
+    {
+      "path": "AppliedModelingLib/Queueing/MM1/PalmPASTA.lean",
+      "blob": "18c4413f88b5a8fe391ac999d8f6e23a2d9b6fec"
+    },
+    {
+      "path": "LICENSE",
+      "blob": "8dada3edaf50dbc082c9a125058f25def75e625a"
+    },
+    {
+      "path": "lean-toolchain",
+      "blob": "6c7e31fffe3e03be3e0d7021acd9cd848e44db26"
+    },
+    {
+      "path": "AppliedModelingLib/Queueing/NonpreemptivePriorityWaitingOccupation.lean",
+      "blob": "c686e7d3ae9f2059f3e2c4451af289dc4ef069a3"
+    },
+    {
+      "path": "AppliedModelingLib/Queueing/MM1/Stationary.lean",
+      "blob": "f7523e9d331e9b14a3b180c849c35af0097e8e58"
+    },
+    {
+      "path": "AppliedModelingLib/Queueing/MM1/Uniformization.lean",
+      "blob": "3377b8f1df6a63a4468c34ba4bb8bcf939e3cd17"
+    },
+    {
+      "path": "AppliedModelingLib/Queueing/MM1/Trajectory/PoissonClock.lean",
+      "blob": "1dcb3b55563b127b760002d8b9a937ca7262c9c4"
+    },
+    {
+      "path": "AppliedModelingLib/Foundations/Probability/Processes/Palm/QueueLengthPASTA.lean",
+      "blob": "0e7e7ee1f3529aa1ab4ad32bde55a0bba6b9c757"
+    },
+    {
+      "path": "AppliedModelingLib/Queueing/MM1/AnalyticTail.lean",
+      "blob": "014abae1e95d3c8691a04445e7da0e39e310a27f"
+    },
+    {
+      "path": "AppliedModelingLib/Queueing/StationaryPerformance.lean",
+      "blob": "67ed8dd2991e9bc1ecda3ee2d4e0057423133a24"
+    },
+    {
+      "path": "AppliedModelingLib/Queueing/Lindley/Recursion.lean",
+      "blob": "cb2ad94df569a47173e57b60079e8463428dd6e7"
+    },
+    {
+      "path": "lakefile.toml",
+      "blob": "497ca2870419aafb1ee848cb02c25ad982e8c970"
+    },
+    {
+      "path": "AppliedModelingLib/Foundations/Probability/Exponential.lean",
+      "blob": "9cc52d24a5c18557fa127d5956cac04e1a7692b2"
+    },
+    {
+      "path": "AppliedModelingLib/Foundations/Probability/ExponentialInterarrivalDeterministicResidualTail.lean",
+      "blob": "b6b65b1b205d767a4c7f7c0a84189d0c9027a048"
+    },
+    {
+      "path": "AppliedModelingLib/Foundations/Probability/ExponentialInterarrivalForwardPoisson.lean",
+      "blob": "74cb48c8f4eddbb7efc67994fed26f56950cce93"
+    }
+  ],
+  "scope": "Selected public interfaces and one-hop construction premises; not a full transitive audit of the repository.",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "our_toolchain": "leanprover/lean4:v4.33.1",
+  "decision": "No whole-project dependency. Recurrence-based adapter now; audit and port the uniformization/path-space dependency closure separately.",
+  "compatibility_probe": {
+    "source_path": "AppliedModelingLib/Queueing/Lindley/Recursion.lean",
+    "source_blob": "cb2ad94df569a47173e57b60079e8463428dd6e7",
+    "statement_and_proof_changes": "none",
+    "import_changes": "Replace Mathlib.Tactic with focused tactic, real-topology, local adapter and axiom-audit imports",
+    "result": "passed",
+    "audited_declarations_including_generated": 62,
+    "reproduce": "python3 scripts/probe_applied_modeling.py",
+    "other_upstream_modules": "source reviewed, not compiled"
+  },
+  "local_validation": {
+    "command": "python3 scripts/check.py",
+    "result": "passed",
+    "lean_source_files": 11,
+    "axiom_audit_declarations_including_generated": 201,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "remote_ci_run": false
+  },
+  "decisions": [
+    {
+      "interface": "Lindley/Recursion",
+      "decision": "Use a recurrence-based adapter; toolchain compatibility probe passed."
+    },
+    {
+      "interface": "MM1/Stationary",
+      "decision": "Generator balance only. Bridge death_zero and commuted geometric weights if adopted."
+    },
+    {
+      "interface": "MM1/Uniformization",
+      "decision": "Priority candidate for a separately audited port; includes Poissonized Chapman-Kolmogorov at the PMF level."
+    },
+    {
+      "interface": "MM1/Trajectory/PoissonClock and ManyServerTrajectory",
+      "decision": "Inspect construction dependencies before use; external independent clock and finite-dimensional laws do not alone certify the full CTMC path semantics."
+    },
+    {
+      "interface": "Palm/QueueLengthPASTA and CountCertificateBridge",
+      "decision": "Conditional interface: PASTA law, response event and independence obligations must be discharged by a concrete model."
+    },
+    {
+      "interface": "StationaryPerformance",
+      "decision": "Reusable tail-to-integral analysis; assumes exponential response tail; does not prove long-run Little."
+    },
+    {
+      "interface": "NonpreemptivePriorityWaitingOccupation",
+      "decision": "Useful occupation-pattern reference, but too specialized and dependency-heavy for generic lifetime accounting; current core uses Mathlib directly."
+    },
+    {
+      "interface": "Foundations/Probability/ExponentialInterarrivalForwardPoisson",
+      "decision": "The pinned upstream proves positive-rate independent increments from exponential interarrivals. Its 29-module upstream dependency closure begins with Exponential.lean, which has three elaboration errors under our toolchain after all nine previously missing Mathlib imports were built (lines 300, 725, 1093). Our public theorem canonical_process derives the full finite-grid law for our existing Epochs counter using the current Mathlib and has no upstream dependency."
+    }
+  ]
+}

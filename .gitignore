@@ -1,0 +1,25 @@
+.lake/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Books, page extracts, author notes and local release archives.
+*.[pP][dD][fF]
+*.[eE][pP][uU][bB]
+/tmp/
+/private/
+/dist/
+
+# Reports produced by this project.
+!/docs/audit-and-roadmap.pdf
+!/docs/reuse-and-continuous-time.pdf
+!/docs/textbook-integration.pdf
+!/docs/virtual-circuit.pdf
+
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

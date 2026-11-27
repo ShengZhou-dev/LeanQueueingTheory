@@ -1,0 +1,212 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,xcolor,enumitem,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\definecolor{navy}{HTML}{15364A}
+\definecolor{teal}{HTML}{007F83}
+\ctexset{section={format=\Large\bfseries\color{navy}},subsection={format=\large\bfseries\color{navy}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.6em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small LeanQueueingTheory}\fancyhead[R]{\small 可复用基础与教材路线}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\ml}[2]{\href{https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/#1}{#2}}
+\begin{document}
+\begin{center}
+{\Huge\bfseries\color{navy} LeanQueueingTheory}\par
+\vspace{3mm}
+{\Large 两本排队论教材的形式化现状与建库路线}\par
+\vspace{2mm}
+2026 年 11 月 24 日\quad |\quad 初始开发版
+\end{center}
+
+\section{结论与核查边界}
+\textbf{适合建设教材导向的专用库，但不能以“Lean 生态中尚无排队论”为前提。}
+Mathlib 提供大量概率与分析基础；本次固定版本源码核查未找到与教材主线相对应的完整排队论模块。
+Mathlib 之外已有值得认真复用的工作，尤其是 AppliedModelingLib 的排队论与概率过程层，以及 Pythia 的 Erlang B 和 Little 定律相关结果。
+
+本项目已建立一个只依赖 Mathlib 的小型教学核心。它的价值在于明确的语义、较小的依赖面、教材映射和可持续验证；不宣称数学结果原创，不宣称是首个 Lean 排队论库，也不宣称已经形式化两本教材。
+
+\begin{tabularx}{\textwidth}{@{}p{30mm}Y@{}}
+\toprule
+核查对象 & 实际核查范围 \\
+\midrule
+Mathlib & 本机完整源码 \code{v4.33.1}；提交 \code{0df444a360eaa60ab8c11dca51a86af692955474}。检查概率模块目录、相关声明及全文关键词。另检索 GitHub 当前索引，检索结果快照提交前缀为 \code{e62b985f6c61}。\\
+外部 Lean 库 & 阅读 AppliedModelingLib 的排队论总入口、Lindley 入口、Core、M/M/1 接口和工具链；阅读 Pythia 的 Little 定律与 Erlang B 源码。未完整构建或审计这些外部库。\\
+本项目 & 编译全部已实现模块和示例；配置源码占位符检查与项目命名空间的传递公理检查。\\
+\bottomrule
+\end{tabularx}
+
+“未找到”是有范围的检索结论，不是不存在证明。全文检索包括
+\code{queueing}、\code{queuing}、\code{Lindley}、\code{Erlang}、\code{Burke}、\code{Pollaczek}、\code{birth-death} 和 Little 定律等；结果仍需结合数学定义审查，不能单靠命名判断。
+
+\subsection{本地教材}
+\begin{enumerate}
+\item D. Gross, J. F. Shortle, J. M. Thompson, C. M. Harris，\emph{Fundamentals of Queueing Theory}，第四版，Wiley，2008。核对本地 PDF 题名页、版权页和目录；目录位于 PDF 第 11--13 页。
+\item L. Kleinrock，\emph{Queueing Systems, Volume I: Theory}，Wiley，1975。核对本地 PDF 题名页、版权页和目录；第一卷目录位于 PDF 第 10--12 页。后续页面列出第二卷目录，但当前文件不能据此视为包含第二卷正文。
+\end{enumerate}
+
+\newpage
+\section{可以复用什么}
+\begin{tabularx}{\textwidth}{@{}p{31mm}Y Y@{}}
+\toprule
+主题 & 已核实基础 & 还需建立或审查的连接 \\
+\midrule
+概率分布 & \ml{Probability/Distributions/Poisson/Basic.lean}{Poisson}、\ml{Probability/Distributions/Exponential.lean}{指数分布}、\ml{Probability/Distributions/Geometric.lean}{几何分布} & 分布对象不等于到达过程；独立性、增量结构和队列动态仍须连接。\\
+样本路径与极限 & 过滤、停时、独立增量接口、\ml{Probability/StrongLaw.lean}{强大数定律} & 更新过程、再生周期、时间平均与顾客平均的对应条件。\\
+平稳性 & \ml{Probability/Kernel/Invariance.lean}{核的不变性和可逆性}；\ml{Probability/Kernel/Irreducible.lean}{不可约性接口} & 可数状态连续时间过程、非爆炸性、转移半群，以及平衡方程到不变测度的桥接。\\
+计算基础 & 有限和、无穷级数、积分、几何级数及加权几何级数 & 归一化、矩和教材性能指标的统一 API。\\
+\bottomrule
+\end{tabularx}
+
+\subsection{外部项目的实际意义}
+\textbf{AppliedModelingLib：优先评估复用。}
+\href{https://github.com/nikhgarg/AppliedModelingLib/blob/main/AppliedModelingLib/Queueing.lean}{排队论总入口}
+包含 Lindley、M/M/1、平稳性能、Palm 接口、多服务台出生死亡、均匀化、轨迹与重载相关模块。
+已读的 \code{Queueing/Core.lean} 给出确定性 FCFS 完成时间和比较结果；
+\code{Queueing/Lindley.lean} 汇集递推、初值比较及远过去构造。
+\code{Queueing/MM1.lean} 中的平均响应时间定理接收
+\code{TaggedPASTAMM1CountCertificate}，并利用其响应尾分布性质导出均值。
+这些是实质性的既有工作；复用前应沿证书的构造链核对假设，而不是只看顶层定理名称。
+本次读取的工具链为 \code{v4.30.0-rc2}，与本项目不同，直接增加依赖前需要兼容性验证。
+
+\textbf{Pythia：区分公式性质与过程语义。}
+在固定提交 \code{65404339b5c6fe8004d91fdd9c0c14ceb0bf7cd3} 上，
+\href{https://github.com/athanor-ai/pythia/blob/65404339b5c6fe8004d91fdd9c0c14ceb0bf7cd3/Pythia/Queueing/ErlangB.lean}{Erlang B 模块}
+证明归一化、取值范围和递推公式等性质。
+\href{https://github.com/athanor-ai/pythia/blob/65404339b5c6fe8004d91fdd9c0c14ceb0bf7cd3/Pythia/Queueing/LittlesLaw.lean}{Little 定律模块}
+假定对所有正时间成立的恒等式
+\[
+\overline L(t)=\frac{A(t)}{t}\overline W(t),
+\]
+以及相应三个极限存在，再通过极限乘法与唯一性证明结论。它并未在该文件中从到达、离开路径推导有限窗口恒等式和边界项消失。
+
+\textbf{LeanInfoTheory：借鉴工程组织。}
+采用固定依赖、明确数学范围、示例、声明检查与分层接口的做法。
+其有限信息论中的 Markov 结构不能直接替代排队模型所需的连续时间随机过程。
+
+\newpage
+\section{教材主题与实现路线}
+下表是主题级对应，不是逐定理覆盖率统计。实际声明、附加假设和版本需在每个模块落地时继续记录。
+
+\small
+\begin{tabularx}{\textwidth}{@{}p{27mm}p{29mm}p{29mm}Y@{}}
+\toprule
+主题 & Gross 第四版 & Kleinrock 第一卷 & 建议实现策略 \\
+\midrule
+记号、指标、一般关系 & 1.3--1.6 & 1、2.1 & 先确定顾客数、等待时间、逗留时间和窗口约定；本项目已有有限离散计数恒等式。\\
+指数、Poisson、Markov & 1.7--1.9 & 2.2--2.5 & 复用 Mathlib 分布；优先审查外部过程基础，补语义桥接。\\
+出生死亡与单服务台 & 2.1--2.2 & 3.1--3.2 & 本项目已有平衡方程与几何概率测度；下一步连接过程不变性与长期行为。\\
+多服务台、有限容量、损失 & 2.3--2.8 & 3.4--3.10 & 对照既有 Erlang B 和多服务台模块，统一容量与速率约定，新增必要适配。\\
+阶段法、批量、优先级 & 第 3 章 & 4.1--4.7 & 延后；优先级可复用性需检查外部完成时间、工作量和 Palm 假设。\\
+排队网络 & 第 4 章 & 4.8 & 从流量方程、产品形式及可逆性入手；Burke、Jackson 需独立语义审查。\\
+一般服务/到达 & 第 5 章 & 第 5--6 章 & 更新理论、PASTA、剩余寿命、嵌入链先行，再做 Pollaczek--Khinchine。\\
+一般单服务台 & 6.2 & 第 8 章 & 本项目已有 Lindley 路径基础；分布方程、稳定性和极限尚未实现。\\
+界、近似、计算 & 第 7--8 章 & 第 7--8 章及附录 & 在精确模型后开展；数值算法正确性与数学闭式公式分开验收。\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{教学使用顺序}
+先讲确定性到达与服务路径，再引入概率律和均值，最后讲平稳与渐近结论。
+Lindley 递推可以直接展示初值、服务时长和到达间隔如何影响等待；有限计数恒等式可用于解释 Little 定律的直观依据；M/M/1 几何分布可用于检查归一化、均值和稳定参数的作用。
+
+Lean 代码可编译并不代表已经证明了教材上的全部语义。建议每节课同时展示：自然语言命题、Lean 假设、Lean 结论，以及尚未包含的随机过程或极限条件。
+
+\newpage
+\section{本次已实现的数学核心}
+\subsection{Lindley 递推与 FCFS 解释}
+记第零位顾客的初始等待为 $w_0$，第 $n$ 位顾客的服务时长为 $s_n$，相邻到达间隔为 $a_n$。定义
+\[
+ w_{n+1}=\max\{0,w_n+s_n-a_n\}.
+\]
+已证明非负性、初值和服务时长的单调比较、到达间隔的反向比较，以及
+\[
+ w_{n+1}=0\quad\Longleftrightarrow\quad w_n+s_n\le a_n.
+\]
+若 $w_0=0$ 且逐项 $s_n\le a_n$，则所有等待均为零。
+代码还证明完成时间表达式 $d=\max\{A,d_{\mathrm{prev}}\}+s$ 与下一次等待更新的代数一致性。
+上述比较是路径性质；概率独立性不需要作为假设。
+
+\subsection{有限窗口的顾客--时间双重计数}
+设有限顾客集合为 $C$，有限观测时隙集合为 $T$，存在指示为 $I(c,t)$。
+定义
+\[
+ Q(t)=\sum_{c\in C} I(c,t),\qquad
+ R(c)=\sum_{t\in T} I(c,t).
+\]
+代码由有限和交换证明
+\[
+ \sum_{t\in T}Q(t)=\sum_{c\in C}R(c).
+\]
+当两个集合非空时，得到
+\[
+ \frac{1}{|T|}\sum_{t\in T}Q(t)
+ =\frac{|C|}{|T|}\,\frac{1}{|C|}\sum_{c\in C}R(c).
+\]
+$R(c)$ 只计入观测窗口内的时隙，$|C|/|T|$ 是所选顾客集合的单位时隙数量。
+如果包含窗口前到达者，它就不一定是窗口内到达率。
+\code{intervalPresence} 采用到达包含、离开不包含的区间约定；示例检查了窗口截断。
+这不是无穷时间或连续时间的 Little 定律。
+
+\subsection{出生死亡平衡}
+对状态 $n\in\mathbb N$，令出生、死亡速率分别为 $b_n,d_n$，权重为 $p_n$。
+已证明相邻详细平衡与带零状态边界的全局平衡互相推出：
+\begin{align*}
+ p_n b_n &= p_{n+1}d_{n+1},\\
+ p_0 b_0 &= p_1 d_1,\\
+ p_{n+1}(b_{n+1}+d_{n+1}) &= p_n b_n+p_{n+2}d_{n+2}.
+\end{align*}
+这里是实数代数恒等式；$d_0$ 不参与任何向下跃迁，且该模块不构造随机过程。
+
+\newpage
+\subsection{M/M/1 的归一化平衡解与期望}
+\code{MM1.Rates} 显式要求
+\[
+ 0\le\lambda,\qquad 0<\mu,\qquad \lambda<\mu,
+ \qquad \rho=\frac{\lambda}{\mu}\in[0,1).
+\]
+代码使用 Mathlib 的几何测度，成功参数取 $1-\rho$；其单点实数质量为
+\[
+ \pi_n=(1-\rho)\rho^n,\qquad \sum_{n=0}^{\infty}\pi_n=1.
+\]
+已证明详细平衡、全局平衡，以及在归一化详细平衡解中的唯一性。
+使用收敛的加权几何级数证明
+\[
+ \sum_{n=0}^{\infty}n\pi_n
+ =\frac{\rho}{1-\rho}
+ =\frac{\lambda}{\mu-\lambda}.
+\]
+还证明人口随机变量可积，并把该级数连接到测度论期望
+\[
+ \int_{\mathbb N} n\,\mathrm d\pi(n)=\frac{\rho}{1-\rho}.
+\]
+这里并未证明某个从空队列启动的连续时间过程收敛到 $\pi$，也未证明平均等待或平均逗留时间。
+后一类性能定理需要与过程、顾客抽样方式和 Little 定律的语义连接。
+
+\section{阶段验收与发布}
+\begin{enumerate}
+\item \textbf{现有成果对照。} 逐项列出外部库的精确声明、假设、依赖和构造链；决定直接依赖、适配、向上游贡献或自行实现。优先检查 AppliedModelingLib 的 Lindley、出生死亡与平稳接口。
+\item \textbf{路径与 Little 主线。} 完成连续时间有限面积恒等式，显式处理窗口边界，再证明适当条件下的长期极限。验收不能只把目标关系写成模型假设。
+\item \textbf{Markov 模型主线。} 构造或适配非爆炸过程与半群；连接生成元平衡、不变分布、存在唯一性及收敛，随后扩展有限容量与多服务台模型。
+\item \textbf{一般服务与网络。} 核查更新、Palm、PASTA 与再生工具，推进 M/G/1、Burke、Jackson 以及一般等待时间结果。每一阶段均单独标注未覆盖范围。
+\end{enumerate}
+
+\textbf{当前发布状态。} 本地初始代码、依赖锁定、教学例子和 GitHub Actions 配置已准备。
+尚未创建远程仓库、推送、运行远程 CI 或发布版本；许可证与作者元数据留待首次发布前确定。
+两本参考书和抽取的正文保留为本地资料，并由忽略规则排除。
+
+\textbf{复现命令。} 安装 Elan 后，在项目目录执行：
+\begin{verbatim}
+lake exe cache get
+python3 scripts/check.py
+\end{verbatim}
+\code{scripts/Audit.lean} 检查项目命名空间中声明的传递公理闭包，只允许
+\code{propext}、\code{Classical.choice} 和 \code{Quot.sound}。
+该检查配合 Lean 内核验证；自然语言命题与形式命题是否一致仍需人工审阅。
+
+\end{document}

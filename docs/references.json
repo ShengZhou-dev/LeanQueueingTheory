@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-26",
+  "policy": "中文教材决定教学范围与章节顺序；英文教材用于术语、参数、假设和证明核对。chapter_assignments 是后续选用计划，不代表相应章节均已审读。inventory_only 的身份暂取文件名，必须在引用具体结果前核实正文。书籍文件仅本地保留。",
+  "books": [
+    {
+      "id": "course",
+      "title": "通信网理论基础",
+      "authors": [
+        "牛志升",
+        "周盛"
+      ],
+      "edition": "出版社水印稿，CIP 2023.1",
+      "sha256": "85047e9624d93a69948680c4badb4948174db6bed51223685f2aa27888922649",
+      "review_status": "primary",
+      "evidence": [
+        {
+          "pdf_pages": [
+            1,
+            6,
+            7,
+            8,
+            9,
+            22,
+            28,
+            30,
+            32,
+            39
+          ],
+          "purpose": "题名、目录及第2章重点；全书编号定理另有逐条文本定位"
+        },
+        {
+          "pdf_pages": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            26,
+            27,
+            30
+          ],
+          "purpose": "第 2 章计数矩、阶段速率和 Rayleigh 参数，及定义 2.11 的伯努利表述与指数间隔结论。"
+        }
+      ]
+    },
+    {
+      "id": "gross",
+      "title": "Fundamentals of Queueing Theory",
+      "authors": [
+        "Donald Gross",
+        "John F. Shortle",
+        "James M. Thompson",
+        "Carl M. Harris"
+      ],
+      "edition": "4th edition, 2008",
+      "sha256": "9090248c72ea8c6a223167afca1019acbbd87e163964b933540002da9dc337f2",
+      "review_status": "selected_pages_checked",
+      "evidence": [
+        {
+          "pdf_pages": [
+            11,
+            12,
+            13
+          ],
+          "purpose": "此前审查的目录；作为基础排队公式参考"
+        },
+        {
+          "pdf_pages": [
+            363,
+            364
+          ],
+          "printed_pages": [
+            345,
+            346
+          ],
+          "purpose": "第 6 章将有理 Laplace 变换类 R_n 称为 Coxian；与本库采用非负继续概率的串行指数阶段模型区别记录。"
+        },
+        {
+          "pdf_pages": [
+            36,
+            37
+          ],
+          "printed_pages": [
+            18,
+            19
+          ],
+          "purpose": "第 1.7 节从独立同分布指数间隔的 Erlang 和推出固定时刻泊松计数律，核对到达率与间隔均值的倒数关系。"
+        }
+      ]
+    },
+    {
+      "id": "kleinrock1",
+      "title": "Queueing Systems, Volume I: Theory",
+      "authors": [
+        "Leonard Kleinrock"
+      ],
+      "edition": "1975",
+      "sha256": "9b009d16a7961c0c4a75cb92cbabb7487d2ff6d9f19c844ff7e7f4685d0ced56",
+      "review_status": "front_matter_checked",
+      "evidence": [
+        {
+          "pdf_pages": [
+            10,
+            11,
+            12
+          ],
+          "purpose": "此前审查的第一卷目录"
+        }
+      ]
+    },
+    {
+      "id": "kleinrock1_copy",
+      "title": "Queueing Systems, Volume I: Theory",
+      "authors": [
+        "Leonard Kleinrock"
+      ],
+      "edition": "1975 (filename metadata)",
+      "sha256": "2faa0008b91547ae1ac50d40e679b59deb9349ac7214ff56e5bd73a111ecccc8",
+      "review_status": "inventory_only",
+      "evidence": []
+    },
+    {
+      "id": "kleinrock2",
+      "title": "Queueing Systems, Volume II: Computer Applications",
+      "authors": [
+        "Leonard Kleinrock"
+      ],
+      "edition": "1976 (filename metadata)",
+      "sha256": "ada2053d47f3d653f86a4db5613fba81624fb83277e10070d399d5d059626151",
+      "review_status": "inventory_only",
+      "evidence": []
+    },
+    {
+      "id": "baccelli_bremaud",
+      "title": "Elements of Queueing Theory: Palm Martingale Calculus and Stochastic Recurrences",
+      "authors": [
+        "François Baccelli",
+        "Pierre Brémaud"
+      ],
+      "edition": "2nd edition, 2003",
+      "sha256": "16144ff29e38bce3f7e60bc1ce4ed9ead800a7778cef86e5edbc94b0875790ae",
+      "review_status": "selected_pages_checked",
+      "evidence": [
+        {
+          "pdf_pages": [
+            4,
+            5
+          ],
+          "purpose": "题名与版权"
+        },
+        {
+          "pdf_pages": [
+            38,
+            39,
+            46
+          ],
+          "printed_pages": [
+            24,
+            25,
+            32
+          ],
+          "purpose": "平稳点过程的前向/后向递归时间与 Palm 下的更新过程"
+        }
+      ]
+    },
+    {
+      "id": "kelly",
+      "title": "Reversibility and Stochastic Networks",
+      "authors": [
+        "F. P. Kelly"
+      ],
+      "edition": "1979 (filename metadata)",
+      "sha256": "1961ae9809351e1b877642200ef3b20b65e0348e112542282bceeb6163d66269",
+      "review_status": "inventory_only",
+      "evidence": []
+    },
+    {
+      "id": "cooper",
+      "title": "Introduction to Queueing Theory",
+      "authors": [
+        "Robert B. Cooper"
+      ],
+      "edition": "2nd edition, 1981 (copyright page; filename says 1980)",
+      "sha256": "2653cc076c6274473f0de8311d7fbc5124a80eaa90f2e849de7258cfe41d0d94",
+      "review_status": "selected_pages_checked",
+      "evidence": [
+        {
+          "pdf_pages": [
+            4,
+            5
+          ],
+          "purpose": "题名、版次及版权年份"
+        },
+        {
+          "pdf_pages": [
+            50,
+            56,
+            57
+          ],
+          "printed_pages": [
+            36,
+            42,
+            43
+          ],
+          "purpose": "几何分布零基失败次数、指数分布与无记忆性"
+        }
+      ]
+    },
+    {
+      "id": "neuts",
+      "title": "Matrix-Geometric Solutions in Stochastic Models: An Algorithmic Approach",
+      "authors": [
+        "Marcel F. Neuts"
+      ],
+      "edition": "The Johns Hopkins University Press, copyright 1981 (local filename identifies a 1994 reprint)",
+      "sha256": "bfcd1e139fd8bf3f8b130ef4b1f10201a48432f69d84a113e7f26c39e419e7f0",
+      "review_status": "selected_pages_checked",
+      "evidence": [
+        {
+          "pdf_pages": [
+            4,
+            5
+          ],
+          "purpose": "题名、作者、出版社和版权日期。"
+        },
+        {
+          "pdf_pages": [
+            28,
+            32
+          ],
+          "printed_pages": [
+            9,
+            13
+          ],
+          "purpose": "引理 1.2.3 与式 (1.2.19) 后的迭代说明，逐项核对最小非负解和从零矩阵起步的约定。"
+        },
+        {
+          "pdf_pages": [
+            67,
+            75
+          ],
+          "printed_pages": [
+            48,
+            56
+          ],
+          "purpose": "式 (2.2.11) 对重启矩阵按初始非吸收概率归一化。与定理 2.2.6 式 (2.2.24) 合用，核对课本式 (7.1.50) 的额外因子。"
+        }
+      ]
+    },
+    {
+      "id": "takagi",
+      "title": "Queueing Analysis: A Foundation of Performance Evaluation, Volume 1: Vacation and Priority Systems, Part 1",
+      "authors": [
+        "Hideaki Takagi"
+      ],
+      "edition": "1991",
+      "sha256": "40170052df3dacd47deba26f7a23e73fc7b660c0c0a0c2206cea5ddfdc0ec8d5",
+      "review_status": "front_matter_checked",
+      "evidence": [
+        {
+          "pdf_pages": [
+            1,
+            2
+          ],
+          "purpose": "从哈希文件名识别题名与版权"
+        }
+      ]
+    }
+  ],
+  "chapter_assignments": [
+    {
+      "chapter": 1,
+      "references": [
+        "course"
+      ]
+    },
+    {
+      "chapter": 2,
+      "references": [
+        "cooper",
+        "gross",
+        "kleinrock1",
+        "baccelli_bremaud"
+      ]
+    },
+    {
+      "chapter": 3,
+      "references": [
+        "cooper",
+        "baccelli_bremaud",
+        "gross"
+      ]
+    },
+    {
+      "chapter": 4,
+      "references": [
+        "cooper",
+        "gross",
+        "kleinrock1"
+      ]
+    },
+    {
+      "chapter": 5,
+      "references": [
+        "kelly",
+        "kleinrock1",
+        "gross"
+      ]
+    },
+    {
+      "chapter": 6,
+      "references": [
+        "takagi",
+        "kleinrock1",
+        "kleinrock2",
+        "gross"
+      ]
+    },
+    {
+      "chapter": 7,
+      "references": [
+        "neuts",
+        "takagi"
+      ]
+    },
+    {
+      "chapter": 8,
+      "references": [
+        "baccelli_bremaud",
+        "course"
+      ]
+    }
+  ],
+  "gaps": [
+    "第8章网络演算仍需专门英文文献；不把当前书单当作已核实的完整参考。",
+    "Kleinrock 第一卷有两个本地文件，视为同一题名的两个副本，不增加理论覆盖量。"
+  ]
+}
